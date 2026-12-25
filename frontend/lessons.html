@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MicroSkill - Lessons</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#eef1f6;
+}
+
+header{
+background:#5a4df0;
+color:white;
+padding:18px 40px;
+font-size:20px;
+font-weight:bold;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+.title{
+text-align:center;
+margin-bottom:10px;
+font-size:32px;
+font-weight:600;
+}
+
+.subtitle{
+text-align:center;
+color:#666;
+margin-bottom:30px;
+}
+
+.upload-btn{
+display:block;
+margin:0 auto 30px auto;
+background:#6d28d9;
+color:white;
+padding:10px 18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.upload-btn:hover{
+background:#5b21b6;
+}
+
+.progress-box{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:30px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.progress-bar{
+height:10px;
+background:#e5e7eb;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress-fill{
+height:10px;
+width:0%;
+background:#5a4df0;
+}
+
+.lesson{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.lesson-info h3{
+margin-bottom:5px;
+}
+
+.lesson-desc{
+font-size:14px;
+color:#666;
+margin-bottom:8px;
+}
+
+.tag{
+display:inline-block;
+font-size:12px;
+padding:5px 10px;
+border-radius:20px;
+margin-right:6px;
+}
+
+.skill{
+background:#dbeafe;
+color:#1e40af;
+}
+
+.level{
+background:#dcfce7;
+color:#166534;
+}
+
+.duration{
+font-size:13px;
+color:#777;
+margin-top:5px;
+}
+
+.start-btn{
+background:#5a4df0;
+color:white;
+padding:10px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.start-btn:hover{
+background:#4338ca;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">MICROSKILL</div>
+
+<nav class="nav-links">
+<a href="dashboard.html">Dashboard</a>
+<a href="profile.html">Profile</a>
+<a href="skill-result.html">Skill Analysis</a>
+<a href="lessons.html">Micro Lessons</a>
+<a href="quiz.html">Quiz</a>
+<a href="leaderboard.html">Leaderboard</a>
+<a href="jobs.html">Jobs</a>
+</nav>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+</header>
+
+
+<div class="container">
+
+<h1 class="title">Recommended Micro Lessons</h1>
+<p class="subtitle">Short AI lessons to improve your missing skills</p>
+
+<button class="upload-btn" onclick="location.href='upload-lecture.html'">
+Upload Lecture
+</button>
+
+
+<div class="progress-box">
+
+<strong>Lesson Progress</strong>
+
+<p id="lessonStats">Loading lessons...</p>
+
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+</div>
+
+<div id="lessonContainer"></div>
+
+</div>
+
+
+<script>
+
+const email = localStorage.getItem("email")
+
+if(!email){
+
+alert("Please login first")
+window.location.href="login.html"
+
+}
+
+const container=document.getElementById("lessonContainer")
+
+async function loadLessons(){
+
+container.innerHTML="Loading lessons..."
+
+let allLessons=[]
+
+
+/* =========================
+   Load Uploaded Lessons
+========================= */
+
+try{
+
+const res1 = await fetch("http://localhost:5000/api/lessons/"+email)
+const data1 = await res1.json()
+
+if(data1.success && data1.lessons){
+
+data1.lessons.forEach(l=>{
+allLessons.push({
+title:l.title,
+skill:l.skill,
+duration:l.duration
+})
+})
+
+}
+
+}catch(err){
+console.log("Uploaded lessons error",err)
+}
+
+
+/* =========================
+   Load AI Learning Path
+========================= */
+
+try{
+
+const res2 = await fetch("http://localhost:5000/api/learning-path/"+email)
+const data2 = await res2.json()
+
+if(data2.success && data2.learningPath){
+
+data2.learningPath.forEach(l=>{
+allLessons.push({
+title:l,
+skill:"AI Skill",
+duration:"10 min"
+})
+})
+
+}
+
+}catch(err){
+console.log("Learning path error",err)
+}
+
+
+container.innerHTML=""
+
+if(allLessons.length===0){
+
+container.innerHTML="<p>No lessons available yet</p>"
+return
+
+}
+
+
+/* =========================
+   Render Lessons
+========================= */
+
+allLessons.forEach(lesson=>{
+
+const html=`
+
+<div class="lesson">
+
+<div class="lesson-info">
+
+<h3>${lesson.title}</h3>
+
+<p class="lesson-desc">
+AI generated micro lesson to improve your skill.
+</p>
+
+<span class="tag skill">${lesson.skill}</span>
+<span class="tag level">Beginner</span>
+
+<p class="duration">Duration: ${lesson.duration}</p>
+
+</div>
+
+<button class="start-btn" onclick="location.href='lesson.html?lesson=${lesson.title}'">
+Start Lesson
+</button>
+
+</div>
+
+`
+
+container.innerHTML+=html
+
+})
+
+
+document.getElementById("lessonStats").innerText =
+"Total lessons: "+allLessons.length
+
+
+const progress=Math.min(100,(allLessons.length/10)*100)
+
+document.getElementById("progressFill").style.width=progress+"%"
+
+}
+
+loadLessons()
+
+</script>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

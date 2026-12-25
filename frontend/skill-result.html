@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillBridge AI - Skill Result</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+/* Header */
+
+header{
+background:#4f46e5;
+color:white;
+padding:18px 40px;
+font-size:20px;
+font-weight:bold;
+}
+
+/* Container */
+
+.container{
+max-width:950px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* Title */
+
+.title{
+text-align:center;
+margin-bottom:25px;
+}
+
+.title h1{
+font-size:32px;
+}
+
+/* Card */
+
+.card{
+background:white;
+border-radius:10px;
+padding:25px;
+margin-bottom:25px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* Resume analysis animation */
+
+.analysis{
+text-align:center;
+font-size:18px;
+color:#4f46e5;
+margin-bottom:25px;
+}
+
+/* Skill score */
+
+.score{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.progress{
+height:12px;
+background:#e5e7eb;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:12px;
+background:#4f46e5;
+width:55%;
+}
+
+/* Skills */
+
+.skill-list{
+list-style:none;
+}
+
+.skill-list li{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+.detected{
+color:#16a34a;
+}
+
+/* Skill gaps */
+
+.gap{
+margin-bottom:15px;
+}
+
+.gap-title{
+display:flex;
+justify-content:space-between;
+margin-bottom:5px;
+}
+
+.gap-bar{
+height:10px;
+background:#e5e7eb;
+border-radius:10px;
+overflow:hidden;
+}
+
+.gap-fill{
+height:10px;
+background:#ef4444;
+}
+
+/* Lessons */
+
+.lesson{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+/* Jobs */
+
+.job{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+/* Button */
+
+.btn{
+display:block;
+margin:30px auto;
+padding:14px 30px;
+background:#4f46e5;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#4338ca;
+}
+
+.ai-box{
+background:#eef2ff;
+padding:15px;
+border-radius:8px;
+margin-top:10px;
+}
+.job button{
+background:#4f46e5;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.job button:hover{
+background:#4338ca;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">MICROSKILL</div>
+
+<nav class="nav-links">
+
+<a href="dashboard.html">Dashboard</a>
+
+<a href="profile.html">Profile</a>
+
+<a href="skill-result.html">Skill Analysis</a>
+
+<a href="lessons.html">Micro Lessons</a>
+
+<a href="quiz.html">Quiz</a>
+
+<a href="leaderboard.html">Leaderboard</a>
+
+<a href="jobs.html">Jobs</a>
+
+</nav>
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</header>
+<div class="container">
+
+<div class="title">
+<h1>AI Skill Analysis Result</h1>
+</div>
+
+<div class="analysis" id="analysisText">
+Analyzing Resume with AI...
+</div>
+
+
+<!-- Candidate Profile -->
+
+<div class="card">
+
+<h2>Candidate Profile</h2>
+<p><strong>Name:</strong> <span id="candidateName"></span></p>
+<p><strong>Target Role:</strong> <span id="candidateRole"></span></p>
+<p><strong>Resume Analyzed:</strong> Successfully</p>
+
+</div>
+
+
+<!-- Skill Match Score -->
+
+<div class="card">
+
+<h2>Skill Match Score</h2>
+
+<div class="score">55% Ready for AI Engineer Role</div>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+</div>
+
+
+<!-- Detected Skills -->
+
+<div class="card">
+
+<h2>Detected Skills</h2>
+
+<ul class="skill-list" id="detectedSkills"></ul>
+
+</div>
+
+
+<!-- Skill Gap Progress -->
+
+<div class="card">
+
+<h2>Skill Gap Analysis</h2>
+
+<div id="skillGaps"></div>
+
+</div>
+
+
+<!-- Learning Path -->
+
+<div class="card">
+
+<h2>Recommended Learning Path</h2>
+
+<div class="lesson">
+<span>Machine Learning Basics</span>
+<span>12 min</span>
+</div>
+
+<div class="lesson">
+<span>Deep Learning Introduction</span>
+<span>10 min</span>
+</div>
+
+<div class="lesson">
+<span>Data Visualization with Python</span>
+<span>8 min</span>
+</div>
+
+</div>
+
+
+<!-- Job Recommendations -->
+
+<div class="card">
+
+<h2>Best Matching Jobs</h2>
+
+<div class="job">
+<span>AI Engineer</span>
+<span>55% Match</span>
+</div>
+
+<div class="job">
+<span>Data Scientist</span>
+<span>48% Match</span>
+</div>
+
+<div class="job">
+<span>ML Engineer</span>
+<span>42% Match</span>
+</div>
+
+</div>
+
+
+<!-- AI Suggestion -->
+
+<div class="card">
+
+<h2>AI Recommendation</h2>
+
+<div class="ai-box">
+
+<p>Recommended skills to learn:</p>
+<ul class="skill-list" id="skillsList"></ul>
+
+<p><strong>Estimated time to readiness:</strong> 4–6 weeks</p>
+
+</div>
+
+</div>
+
+
+<!-- Job Recommendations -->
+
+<div class="card">
+
+<h2>Recommended Jobs (Based on Your Skills)</h2>
+
+<div id="jobContainer"></div>
+
+</div>
+
+
+<button class="btn">
+Start Learning
+</button>
+
+</div>
+<script>
+
+const email = localStorage.getItem("email")
+
+fetch("http://localhost:5000/api/profile/"+email)
+.then(res=>res.json())
+.then(data=>{
+
+const user=data.user
+
+if(!user){
+alert("User not found")
+return
+}
+
+// =======================
+// Candidate Profile
+// =======================
+
+document.getElementById("candidateName").innerText=user.name || "Unknown"
+document.getElementById("candidateRole").innerText=user.career || "Not selected"
+
+// =======================
+// Detected Skills
+// =======================
+
+const skills=user.skills || []
+
+const skillList=document.getElementById("detectedSkills")
+
+if(skills.length===0){
+skillList.innerHTML="<li>No skills detected</li>"
+}else{
+skills.forEach(skill=>{
+const li=document.createElement("li")
+li.innerText="✔ "+skill
+li.className="detected"
+skillList.appendChild(li)
+})
+}
+
+// =======================
+// Skill Match Score
+// =======================
+
+const score=Math.min(100,skills.length*15)
+
+document.querySelector(".score").innerText=
+score+"% Ready for "+user.career
+
+document.querySelector(".bar").style.width=score+"%"
+
+// =======================
+// Skill Gap
+// =======================
+
+const allSkills=[
+"python","machine learning","deep learning",
+"data science","sql","javascript",
+"html","css","react","node","tensorflow"
+]
+
+const missing=allSkills.filter(skill=>!skills.includes(skill))
+
+const gapContainer=document.getElementById("skillGaps")
+
+missing.slice(0,3).forEach(skill=>{
+
+const percent=Math.floor(Math.random()*40)+20
+
+gapContainer.innerHTML+=`
+<div class="gap">
+<div class="gap-title">
+<span>${skill}</span>
+<span>${percent}%</span>
+</div>
+<div class="gap-bar">
+<div class="gap-fill" style="width:${percent}%"></div>
+</div>
+</div>
+`
+
+})
+
+// =======================
+// AI Recommendation
+// =======================
+
+const recommendContainer=document.getElementById("skillsList")
+
+missing.slice(0,3).forEach(skill=>{
+const li=document.createElement("li")
+li.innerText=skill
+recommendContainer.appendChild(li)
+})
+
+// =======================
+// JOB ENGINE (FIXED)
+// =======================
+
+const jobContainer = document.getElementById("jobContainer")
+
+const jobMap = {
+
+"machine learning":[
+{title:"Machine Learning Intern",company:"Google",link:"https://www.linkedin.com/jobs/search/?keywords=machine%20learning"},
+{title:"ML Engineer",company:"Amazon",link:"https://www.linkedin.com/jobs/search/?keywords=ml%20engineer"}
+],
+
+"data science":[
+{title:"Data Scientist",company:"Microsoft",link:"https://www.linkedin.com/jobs/search/?keywords=data%20scientist"},
+{title:"Data Analyst",company:"Accenture",link:"https://www.linkedin.com/jobs/search/?keywords=data%20analyst"}
+],
+
+"javascript":[
+{title:"Frontend Developer",company:"Startup",link:"https://www.linkedin.com/jobs/search/?keywords=frontend%20developer"}
+],
+
+"react":[
+{title:"React Developer",company:"Tech Company",link:"https://www.linkedin.com/jobs/search/?keywords=react%20developer"}
+]
+
+}
+
+let recommendedJobs=[]
+
+skills.forEach(skill=>{
+if(jobMap[skill]){
+recommendedJobs.push(...jobMap[skill])
+}
+})
+
+// limit jobs
+recommendedJobs = recommendedJobs.slice(0,5)
+
+// render
+if(recommendedJobs.length===0){
+jobContainer.innerHTML="<p>No jobs found. Improve skills first.</p>"
+}else{
+
+recommendedJobs.forEach(job=>{
+
+const match = Math.floor(Math.random()*30)+60
+
+jobContainer.innerHTML+=`
+<div class="job">
+<div>
+<strong>${job.title}</strong><br>
+<span>${job.company}</span><br>
+<span>${match}% Match</span>
+</div>
+
+<button onclick="window.open('${job.link}','_blank')">
+Apply
+</button>
+</div>
+`
+
+})
+
+}
+
+})
+.catch(err=>{
+console.log(err)
+})
+
+</script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

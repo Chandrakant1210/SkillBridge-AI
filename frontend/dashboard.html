@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillBridge AI - Dashboard</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+/* Header */
+
+header{
+background:#4f46e5;
+color:white;
+padding:18px 40px;
+font-size:20px;
+font-weight:bold;
+}
+
+/* Container */
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* Title */
+
+.title{
+text-align:center;
+margin-bottom:30px;
+}
+
+.title h1{
+font-size:30px;
+color:#333;
+}
+
+/* Card */
+
+.card{
+background:white;
+border-radius:10px;
+padding:25px;
+margin-bottom:25px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* Profile Section */
+
+.profile{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.profile img{
+width:80px;
+height:80px;
+border-radius:50%;
+object-fit:cover;
+}
+
+.profile-info h2{
+margin-bottom:5px;
+}
+
+.profile-info p{
+color:#666;
+font-size:14px;
+}
+
+/* Skill Progress */
+
+.skill{
+margin-bottom:20px;
+}
+
+.skill-name{
+display:flex;
+justify-content:space-between;
+margin-bottom:6px;
+}
+
+.progress{
+height:10px;
+background:#e5e7eb;
+border-radius:10px;
+overflow:hidden;
+}
+
+.bar{
+height:10px;
+background:#4f46e5;
+}
+
+/* Stats */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+text-align:center;
+}
+
+.stat-box{
+background:#f9fafc;
+padding:20px;
+border-radius:8px;
+}
+
+.stat-box h2{
+color:#4f46e5;
+margin-bottom:5px;
+}
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#5a4df0;
+color:white;
+font-size:20px;
+font-weight:bold;
+}
+
+.logout-btn{
+background:white;
+color:#5a4df0;
+border:none;
+padding:8px 16px;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+}
+
+.logout-btn:hover{
+background:#f1f1f1;
+}
+.skill-item{
+margin-bottom:15px;
+}
+
+.progress{
+height:10px;
+background:#e5e7eb;
+border-radius:10px;
+overflow:hidden;
+margin-top:5px;
+}
+
+.bar{
+height:10px;
+background:#4f46e5;
+}
+</style>
+
+</head>
+
+<body>
+<header class="navbar">
+
+<div class="logo">MICROSKILL</div>
+
+<nav class="nav-links">
+
+<a href="dashboard.html">Dashboard</a>
+
+<a href="profile.html">Profile</a>
+
+<a href="skill-result.html">Skill Analysis</a>
+
+<a href="lessons.html">Micro Lessons</a>
+
+<a href="quiz.html">Quiz</a>
+
+<a href="leaderboard.html">Leaderboard</a>
+
+<a href="jobs.html">Jobs</a>
+
+</nav>
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</header>
+
+<div class="container">
+
+<div class="title">
+<h1>User Dashboard</h1>
+</div>
+
+<!-- User Profile -->
+
+<div class="card">
+
+<h2>Skill Progress</h2>
+<div id="skillsProgress"></div>
+
+</div>
+
+
+
+
+<!-- Learning Statistics -->
+
+<div class="card">
+
+<h2>Learning Statistics</h2>
+
+<div class="stats">
+
+<div class="stat-box">
+<h2>5</h2>
+<p>Lessons Completed</p>
+</div>
+
+<div class="stat-box">
+<h2>3</h2>
+<p>Quizzes Passed</p>
+</div>
+
+<div class="stat-box">
+<h2>2</h2>
+<p>Skill Gap Remaining</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const email = localStorage.getItem("email")
+
+// ========================
+// Check Login
+// ========================
+
+if(!email){
+
+alert("Please login first")
+
+window.location.href="login.html"
+
+}
+
+// ========================
+// Fetch Profile Data
+// ========================
+
+fetch("http://localhost:5000/api/profile/"+email)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+if(!data.success || !data.user){
+
+alert("User not found")
+
+return
+
+}
+
+const user=data.user
+
+const skills=user.skills || []
+
+const container=document.getElementById("skillsProgress")
+
+container.innerHTML=""
+
+
+// ========================
+// No skills case
+// ========================
+
+if(skills.length===0){
+
+container.innerHTML="<p>No skills detected. Upload resume.</p>"
+
+return
+
+}
+
+
+// ========================
+// Skill Progress Bars
+// ========================
+
+skills.forEach(skill=>{
+
+const progress=Math.floor(Math.random()*40)+60
+
+const html=`
+
+<div class="skill-item">
+
+<div style="display:flex;justify-content:space-between;">
+<span>${skill}</span>
+<span>${progress}%</span>
+</div>
+
+<div class="progress">
+<div class="bar" style="width:${progress}%"></div>
+</div>
+
+</div>
+
+`
+
+container.innerHTML+=html
+
+})
+
+
+// ========================
+// Learning Statistics
+// ========================
+
+const lessons=Math.floor(skills.length*1.5)
+
+const quizzes=Math.floor(skills.length)
+
+const gaps=Math.max(0,10-skills.length)
+
+document.querySelectorAll(".stat-box h2")[0].innerText=lessons
+document.querySelectorAll(".stat-box h2")[1].innerText=quizzes
+document.querySelectorAll(".stat-box h2")[2].innerText=gaps
+
+})
+
+.catch(err=>{
+
+console.log("Dashboard error:",err)
+
+alert("Server connection error")
+
+})
+
+</script>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

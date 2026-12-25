@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Test AI Skill Extraction</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+body{
+font-family:Arial;
+padding:40px;
+}
+
+textarea{
+width:500px;
+height:120px;
+padding:10px;
+}
+
+button{
+padding:10px 20px;
+background:#4f46e5;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:10px;
+}
+
+pre{
+background:#f4f4f4;
+padding:15px;
+margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Test AI Skill Extraction</h2>
+
+<textarea id="resume">
+I know Python SQL Machine Learning and HTML
+</textarea>
+
+<br>
+
+<button type="button" onclick="testAI()">Extract Skills</button>
+
+<pre id="result">Result will appear here...</pre>
+
+<script>
+
+async function testAI(){
+
+const text = document.getElementById("resume").value;
+
+console.log("Sending text:", text);
+
+try{
+
+const response = await fetch("http://localhost:5000/api/extract-skills",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+text:text
+})
+
+});
+
+const data = await response.json();
+
+console.log("API Response:", data);
+
+document.getElementById("result").innerText =
+JSON.stringify(data,null,2);
+
+}catch(error){
+
+console.error("Error:",error);
+
+document.getElementById("result").innerText =
+"Error connecting to backend";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

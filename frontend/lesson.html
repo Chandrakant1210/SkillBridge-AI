@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lesson - MicroSkill</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#eef1f6;
+}
+
+header{
+background:#5a4df0;
+color:white;
+padding:18px 40px;
+font-size:20px;
+font-weight:bold;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+.title{
+text-align:center;
+font-size:32px;
+margin-bottom:10px;
+}
+
+.lesson-info{
+text-align:center;
+color:#666;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:25px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.video-container{
+width:100%;
+aspect-ratio:16/9;
+}
+
+iframe{
+width:100%;
+height:100%;
+border-radius:8px;
+}
+
+.summary{
+color:#555;
+line-height:1.6;
+}
+
+.concepts li{
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+.progress-bar{
+width:100%;
+height:8px;
+background:#ddd;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress-fill{
+height:8px;
+width:0%;
+background:#2563eb;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#5a4df0;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.back{
+margin-left:15px;
+color:#2563eb;
+text-decoration:underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">MICROSKILL</div>
+
+<nav class="nav-links">
+<a href="dashboard.html">Dashboard</a>
+<a href="profile.html">Profile</a>
+<a href="skill-result.html">Skill Analysis</a>
+<a href="lessons.html">Micro Lessons</a>
+<a href="quiz.html">Quiz</a>
+<a href="leaderboard.html">Leaderboard</a>
+<a href="jobs.html">Jobs</a>
+</nav>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+</header>
+
+
+<div class="container">
+
+<h1 class="title" id="lessonTitle">Lesson</h1>
+
+<p class="lesson-info" id="lessonInfo">
+Skill • Beginner • 10 min
+</p>
+
+
+<div class="card">
+
+<h3>Video Lesson</h3>
+
+<div class="video-container">
+
+<iframe id="lessonVideo" allowfullscreen></iframe>
+
+</div>
+
+</div>
+<div id="moduleContainer"></div>
+
+<div class="card">
+
+<h3>AI Summary</h3>
+
+<p class="summary" id="lessonSummary"></p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Key Concepts</h3>
+
+<ul class="concepts" id="conceptList"></ul>
+
+</div>
+
+
+<div class="card">
+
+<p>Lesson Progress</p>
+
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+</div>
+
+
+<button class="btn" onclick="location.href='quiz.html'">
+Take Quiz
+</button>
+
+<a href="lessons.html" class="back">
+Back to Lessons
+</a>
+
+</div>
+
+
+<script>
+    const email=localStorage.getItem("email")
+
+fetch("http://localhost:5000/api/get-lecture/"+email)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+const modules=data.modules
+
+const container=document.getElementById("moduleContainer")
+
+container.innerHTML=""
+
+modules.forEach(module=>{
+
+const html=`
+
+<div class="card">
+
+<h3>${module.title}</h3>
+
+<p>${module.summary}</p>
+
+<p>Duration: ${module.duration}</p>
+
+<button class="btn">Start Module</button>
+
+</div>
+
+`
+
+container.innerHTML+=html
+
+})
+
+})
+
+fetch("http://localhost:5000/api/get-lecture/"+email)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+const modules=data.modules
+
+const container=document.getElementById("moduleContainer")
+
+modules.forEach(module=>{
+
+container.innerHTML+=`
+
+<div class="card">
+
+<h3>${module.title}</h3>
+
+<p>${module.summary}</p>
+
+<p>Duration: ${module.duration}</p>
+
+<button class="btn">Start Module</button>
+
+</div>
+
+`
+
+})
+
+})
+</script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

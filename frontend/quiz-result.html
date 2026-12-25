@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MICROSKILL - Quiz Result</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#eef1f6;
+}
+
+/* Header */
+
+header{
+background:linear-gradient(90deg,#5a4df0,#5a4df0);
+color:white;
+padding:18px 40px;
+font-size:20px;
+font-weight:bold;
+}
+
+/* Container */
+
+.container{
+max-width:700px;
+margin:60px auto;
+padding:30px;
+}
+
+/* Card */
+
+.card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+/* Title */
+
+.title{
+font-size:28px;
+font-weight:600;
+margin-bottom:20px;
+}
+
+/* Score */
+
+.score{
+font-size:40px;
+color:#5a4df0;
+margin-bottom:20px;
+}
+
+/* Section */
+
+.section{
+margin-top:20px;
+text-align:left;
+}
+
+/* Recommendation Box */
+
+.recommend{
+background:#f3f4ff;
+padding:15px;
+border-radius:8px;
+margin-top:10px;
+}
+
+/* Buttons */
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 20px;
+background:#5a4df0;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+text-decoration:none;
+}
+
+.btn:hover{
+background:#4338ca;
+}
+
+.back{
+margin-left:15px;
+color:#2563eb;
+text-decoration:underline;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+<header class="navbar">
+
+<div class="logo">MICROSKILL</div>
+
+<nav class="nav-links">
+
+<a href="dashboard.html">Dashboard</a>
+
+<a href="profile.html">Profile</a>
+
+<a href="skill-result.html">Skill Analysis</a>
+
+<a href="lessons.html">Micro Lessons</a>
+
+<a href="quiz.html">Quiz</a>
+
+<a href="leaderboard.html">Leaderboard</a>
+
+<a href="jobs.html">Jobs</a>
+
+</nav>
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h1 class="title">Quiz Result</h1>
+
+<div class="score">
+Score: 4 / 5
+</div>
+
+<div class="section">
+
+<h3>Correct Answers</h3>
+
+<p>
+✔ Machine Learning basics understood
+</p>
+
+<p>
+✔ You correctly identified supervised learning concepts
+</p>
+
+</div>
+
+
+<div class="section">
+
+<h3>Recommendation</h3>
+
+<div class="recommend">
+
+<p>
+To improve your AI skills, continue with the next lesson:
+</p>
+
+<strong>Next Lesson → Deep Learning Introduction</strong>
+
+</div>
+
+</div>
+
+
+<a href="lesson.html" class="btn">
+Start Next Lesson
+</a>
+
+<a href="dashboard.html" class="back">
+Go to Dashboard
+</a>
+
+</div>
+
+</div>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

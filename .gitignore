@@ -1,0 +1,34 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# VS Code
+.vscode/
+
+# Uploaded and generated files
+backend/uploads/
+*.log
+
+# Large AI models
+*.pt
+*.pth
+*.gguf
+*.onnx
+
+# System files
+.DS_Store
+Thumbs.db

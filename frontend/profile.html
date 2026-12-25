@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MicroSkill - Create Profile</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#f5f7fb,#eef2ff);
+}
+
+/* Navbar */
+
+header{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+color:#2563eb;
+}
+
+/* Container */
+
+.container{
+max-width:500px;
+margin:60px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Title */
+
+.title{
+text-align:center;
+margin-bottom:10px;
+font-size:24px;
+font-weight:600;
+}
+
+.subtitle{
+text-align:center;
+color:#666;
+font-size:14px;
+margin-bottom:20px;
+}
+
+/* Step Indicator */
+
+.step-indicator{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:25px;
+font-size:14px;
+color:#666;
+}
+
+.step-indicator .active{
+color:#2563eb;
+font-weight:600;
+}
+
+/* Form */
+
+label{
+display:block;
+margin-top:15px;
+font-size:14px;
+margin-bottom:5px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+border:1px solid #ddd;
+border-radius:6px;
+font-size:14px;
+}
+
+input:focus,select:focus{
+outline:none;
+border-color:#2563eb;
+}
+
+/* File Upload */
+
+.file-upload{
+border:1px dashed #ccc;
+padding:20px;
+text-align:center;
+border-radius:6px;
+margin-top:10px;
+}
+
+.file-name{
+font-size:13px;
+color:#666;
+margin-top:5px;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:12px;
+background:#2563eb;
+border:none;
+border-radius:6px;
+color:white;
+font-size:15px;
+margin-top:20px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+/* Loading text */
+
+.loading{
+text-align:center;
+margin-top:15px;
+color:#2563eb;
+display:none;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">MicroSkill</div>
+</header>
+
+<div class="container">
+
+<div class="title">Create Your Learning Profile</div>
+
+<p class="subtitle">
+Upload your resume and let our AI analyze your skills to create personalized micro-learning lessons.
+</p>
+
+<!-- Step Indicator -->
+
+<div class="step-indicator">
+<span class="active">1. Profile</span>
+<span>→</span>
+<span>2. AI Analysis</span>
+<span>→</span>
+<span>3. Learning Path</span>
+</div>
+
+<form id="profileForm" enctype="multipart/form-data">
+
+<label>Full Name</label>
+<input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+<label>Career Goal</label>
+<select id="career" name="career" required>
+<option value="">Select Career Goal</option>
+<option>AI Engineer</option>
+<option>Web Developer</option>
+<option>Data Scientist</option>
+<option>Software Engineer</option>
+</select>
+
+<label>LinkedIn Profile</label>
+<input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+
+<label>Upload Resume</label>
+
+<div class="file-upload">
+<input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+<p class="file-name" id="fileName"></p>
+<p style="font-size:12px;color:#777;margin-top:5px;">
+Upload PDF or DOC resume
+</p>
+</div>
+
+<button type="submit">
+Analyze My Skills
+</button>
+
+<p id="loadingText" class="loading">
+Analyzing Resume with AI...
+</p>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("resume").addEventListener("change",function(){
+
+const file=this.files[0]
+
+if(file){
+document.getElementById("fileName").innerText="Uploaded: "+file.name
+}
+
+})
+
+const steps=[
+"Uploading Resume...",
+"Extracting Resume Text...",
+"Analyzing Skills with AI...",
+"Detecting Skill Gaps...",
+"Generating Learning Path..."
+]
+
+document.getElementById("profileForm").addEventListener("submit",async function(e){
+
+e.preventDefault()
+
+const loading=document.getElementById("loadingText")
+loading.style.display="block"
+
+const resumeFile=document.getElementById("resume").files[0]
+
+if(!resumeFile){
+alert("Please upload your resume")
+return
+}
+
+const email = localStorage.getItem("email")
+
+const formData=new FormData()
+
+formData.append("name",document.getElementById("name").value)
+formData.append("email",email)
+formData.append("career",document.getElementById("career").value)
+formData.append("linkedin",document.getElementById("linkedin").value)
+formData.append("resume",resumeFile)
+
+let i=0
+
+function animate(){
+
+if(i<steps.length){
+
+loading.innerText=steps[i]
+i++
+
+setTimeout(animate,900)
+
+}
+
+}
+
+animate()
+
+try{
+
+const response = await fetch("http://localhost:5000/api/upload-resume",{
+method:"POST",
+body:formData
+})
+
+const data = await response.json()
+
+console.log("Server response:",data)
+
+if(data.success){
+
+setTimeout(()=>{
+window.location.href="skill-result.html"
+},2000)
+
+}else{
+
+alert("Upload failed")
+
+}
+
+}catch(err){
+
+console.log(err)
+alert("Server error")
+
+}
+
+})
+
+</script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

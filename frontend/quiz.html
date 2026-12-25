@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge AI - Quiz</title>
+<link rel="stylesheet" href="./css/nav.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+/* Header */
+
+header{
+background:#4f46e5;
+color:white;
+padding:18px 40px;
+font-size:20px;
+font-weight:bold;
+}
+
+/* Container */
+
+.container{
+max-width:800px;
+margin:auto;
+padding:40px 20px;
+}
+
+/* Card */
+
+.card{
+background:white;
+border-radius:10px;
+padding:30px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* Question Number */
+
+.q-number{
+font-size:18px;
+margin-bottom:15px;
+color:#666;
+}
+
+/* Question */
+
+.question{
+font-size:22px;
+margin-bottom:20px;
+}
+
+/* Options */
+
+.option{
+display:block;
+margin-bottom:12px;
+padding:10px;
+border:1px solid #ddd;
+border-radius:6px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#f0f0ff;
+}
+
+/* Navigation */
+
+.nav{
+display:flex;
+justify-content:space-between;
+margin-top:25px;
+}
+
+.arrow{
+padding:10px 20px;
+background:#4f46e5;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.arrow:hover{
+background:#4338ca;
+}
+
+/* Result */
+
+.result{
+text-align:center;
+}
+
+.score{
+font-size:28px;
+margin-bottom:20px;
+color:#4f46e5;
+}
+
+.btn{
+padding:12px 25px;
+background:#4f46e5;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">MICROSKILL</div>
+
+<nav class="nav-links">
+
+<a href="dashboard.html">Dashboard</a>
+
+<a href="profile.html">Profile</a>
+
+<a href="skill-result.html">Skill Analysis</a>
+
+<a href="lessons.html">Micro Lessons</a>
+
+<a href="quiz.html">Quiz</a>
+
+<a href="leaderboard.html">Leaderboard</a>
+
+<a href="jobs.html">Jobs</a>
+
+</nav>
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</header>
+
+<div class="container">
+
+<div class="card" id="quizCard">
+
+<div class="q-number" id="qNumber"></div>
+
+<div class="question" id="questionText"></div>
+
+<div id="options"></div>
+
+<div class="nav">
+
+<button class="arrow" onclick="prevQuestion()">⬅ Previous</button>
+
+<button class="arrow" onclick="nextQuestion()">Next ➡</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+question:"What is supervised learning?",
+options:[
+"Learning without labels",
+"Learning with labeled data",
+"Random training",
+"None"
+],
+answer:1
+},
+
+{
+question:"Machine Learning is part of?",
+options:[
+"Artificial Intelligence",
+"Database",
+"Networking",
+"Operating System"
+],
+answer:0
+},
+
+{
+question:"Which algorithm is used for prediction?",
+options:[
+"Linear Regression",
+"Bubble Sort",
+"Binary Tree",
+"Stack"
+],
+answer:0
+},
+
+{
+question:"ML models learn from?",
+options:[
+"Data",
+"Keyboard",
+"Printer",
+"Hardware"
+],
+answer:0
+},
+
+{
+question:"Which is ML type?",
+options:[
+"Supervised Learning",
+"HTML",
+"CSS",
+"Compiler"
+],
+answer:0
+}
+
+]
+
+let current = 0
+let score = 0
+let selected = new Array(quiz.length).fill(null)
+
+function loadQuestion(){
+
+document.getElementById("qNumber").innerText =
+"Question " + (current+1) + " / " + quiz.length
+
+document.getElementById("questionText").innerText =
+quiz[current].question
+
+const optionsDiv = document.getElementById("options")
+optionsDiv.innerHTML=""
+
+quiz[current].options.forEach((opt,i)=>{
+
+const div=document.createElement("div")
+div.className="option"
+div.innerText=opt
+
+div.onclick=()=>{
+selected[current]=i
+}
+
+optionsDiv.appendChild(div)
+
+})
+
+}
+
+function nextQuestion(){
+
+if(current < quiz.length-1){
+current++
+loadQuestion()
+}
+else{
+showResult()
+}
+
+}
+
+function prevQuestion(){
+
+if(current>0){
+current--
+loadQuestion()
+}
+
+}
+
+function showResult(){
+
+document.getElementById("quizCard").innerHTML=""
+
+quiz.forEach((q,i)=>{
+if(selected[i]===q.answer){
+score++
+}
+})
+
+document.getElementById("quizCard").innerHTML=
+
+`
+<div class="result">
+
+<div class="score">
+Score: ${score} / ${quiz.length}
+</div>
+
+<button class="btn">
+View Progress
+</button>
+
+</div>
+`
+
+}
+
+loadQuestion()
+
+</script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>
